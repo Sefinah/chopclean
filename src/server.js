@@ -3,6 +3,7 @@ import express from 'express'
 import dotenv from "dotenv"
 import cors from "cors"
 import { isDbConnected } from "./config/db.js"
+import authRoute from "./routes/auth.route.js"
 
 
 dotenv.config()
@@ -16,7 +17,7 @@ app.use(cors({
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Authorization", "Content-Type"]
 }))
-
+app.use("/api/v1", authRoute)
 
 
 const port = process.env.PORT
